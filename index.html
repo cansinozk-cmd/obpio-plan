@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OBPIO Master Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;500;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cyan:    #1D9E75;
+    --purple:  #534AB7;
+    --amber:   #BA7517;
+    --coral:   #993C1D;
+    --gray:    #888780;
+    --lcyan:   #E1F5EE;
+    --lpurple: #EEEDFE;
+    --lamber:  #FAEEDA;
+    --lcoral:  #FAECE7;
+    --lgray:   #F4F3EF;
+    --black:   #1A1A18;
+    --muted:   #7A7972;
+    --border:  #E2E0D8;
+    --bg:      #FAFAF8;
+    --white:   #FFFFFF;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--black);
+    background: var(--bg);
+    line-height: 1.6;
+  }
+
+  /* ── LAYOUT ── */
+  .page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 60px 48px;
+  }
+
+  /* ── COVER ── */
+  .cover {
+    padding: 80px 0 64px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 64px;
+  }
+  .cover-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .cover-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 72px;
+    font-weight: 800;
+    line-height: 0.95;
+    color: var(--purple);
+    margin-bottom: 12px;
+  }
+  .cover-sub {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--black);
+    margin-bottom: 24px;
+  }
+  .cover-note {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+    font-style: italic;
+    max-width: 560px;
+  }
+
+  /* ── NAV ── */
+  .nav {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 48px;
+    position: sticky;
+    top: 0;
+    background: var(--bg);
+    padding: 12px 0;
+    z-index: 99;
+    border-bottom: 1px solid var(--border);
+  }
+  .nav a {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    text-decoration: none;
+    padding: 5px 12px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    transition: all .15s;
+    letter-spacing: 0.04em;
+  }
+  .nav a:hover { background: var(--purple); color: #fff; border-color: var(--purple); }
+
+  /* ── SECTION ── */
+  .section { margin-bottom: 72px; }
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 28px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--cyan);
+  }
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--cyan);
+    font-weight: 500;
+    letter-spacing: 0.1em;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--black);
+  }
+
+  .subsection-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--purple);
+    margin: 28px 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .subsection-title::before {
+    content: '';
+    display: inline-block;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--purple);
+  }
+
+  /* ── LEGEND ── */
+  .legend {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--muted);
+    padding: 4px 10px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+  }
+  .legend-dot {
+    width: 8px; height: 8px;
+    border-radius: 2px;
+  }
+
+  /* ── SCHEDULE TABLE ── */
+  .schedule-wrap { overflow-x: auto; margin-bottom: 20px; }
+  .schedule-table {
+    width: 100%;
+    min-width: 800px;
+    border-collapse: collapse;
+    font-size: 11.5px;
+  }
+  .schedule-table th {
+    background: var(--purple);
+    color: #fff;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    padding: 8px 6px;
+    text-align: center;
+  }
+  .schedule-table th:first-child { text-align: left; padding-left: 10px; min-width: 70px; }
+  .schedule-table td {
+    border: 1px solid var(--border);
+    padding: 5px 6px;
+    text-align: center;
+    vertical-align: middle;
+    line-height: 1.3;
+    font-size: 11px;
+  }
+  .schedule-table td:first-child {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--muted);
+    background: var(--lgray);
+    text-align: right;
+    padding-right: 8px;
+  }
+  .c-routine  { background: var(--lcyan);   color: var(--cyan);   font-weight: 500; }
+  .c-sport    { background: var(--lpurple); color: var(--purple); font-weight: 500; }
+  .c-obpio    { background: var(--lamber);  color: var(--amber);  font-weight: 500; }
+  .c-dogs     { background: var(--lcoral);  color: var(--coral);  font-weight: 500; }
+  .c-rest     { background: var(--lgray);   color: var(--gray);   }
+
+  /* ── TASK TABLE ── */
+  .task-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 8px;
+    font-size: 13px;
+  }
+  .task-table thead th {
+    background: var(--purple);
+    color: #fff;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    padding: 8px 12px;
+    text-align: left;
+  }
+  .task-table tbody tr { border-bottom: 1px solid var(--border); }
+  .task-table tbody tr:hover { background: #F7F6F2; }
+  .task-table td { padding: 10px 12px; vertical-align: top; }
+  .task-table td:first-child {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--purple);
+    white-space: nowrap;
+    width: 130px;
+  }
+  .task-table td:last-child { font-size: 12px; color: var(--muted); font-style: italic; }
+  .task-note { font-size: 12px; color: var(--muted); margin-top: 3px; font-style: italic; }
+  .phase-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin: 20px 0 10px;
+  }
+  .ph1 { background: var(--lcoral);  color: var(--coral); }
+  .ph2 { background: var(--lpurple); color: var(--purple); }
+  .ph3 { background: var(--lamber);  color: var(--amber); }
+  .ph4 { background: var(--lcyan);   color: var(--cyan); }
+
+  /* ── STREAM CARDS ── */
+  .stream-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .stream-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+  }
+  .stream-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    padding: 3px 9px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+    display: inline-block;
+  }
+  .stream-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--black);
+    margin-bottom: 6px;
+  }
+  .stream-desc { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+  .priority-note {
+    margin-top: 16px;
+    padding: 12px 16px;
+    background: var(--lgray);
+    border-radius: 8px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .priority-note strong { color: var(--black); }
+
+  /* ── SPORT TABLE ── */
+  .sport-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-bottom: 8px;
+  }
+  .sport-table thead th {
+    background: var(--purple);
+    color: #fff;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    padding: 8px 12px;
+    text-align: left;
+  }
+  .sport-table thead th:first-child { width: 60px; text-align: center; }
+  .sport-table tbody tr { border-bottom: 1px solid var(--border); }
+  .sport-table td { padding: 9px 12px; vertical-align: middle; }
+  .sport-table td:first-child {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    color: #fff;
+    background: var(--purple);
+    text-align: center;
+  }
+
+  /* ── NOTES ── */
+  .notes-area {
+    margin-top: 20px;
+  }
+  .notes-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .notes-lines {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .note-line {
+    border-bottom: 1px solid var(--border);
+    min-height: 36px;
+    padding: 6px 12px;
+    font-size: 13px;
+    color: var(--black);
+    outline: none;
+    display: block;
+    width: 100%;
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+  }
+  .note-line:last-child { border-bottom: none; }
+  .note-line:focus { background: #FFFFF8; }
+  .note-line[placeholder]:empty::before {
+    content: attr(placeholder);
+    color: #C5C3BB;
+    font-style: italic;
+  }
+
+  /* ── ROUTINE LIST ── */
+  .routine-list { list-style: none; padding: 0; }
+  .routine-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .routine-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    color: #fff;
+    background: var(--cyan);
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .routine-text { font-size: 13.5px; }
+
+  /* ── PRINT ── */
+  @media print {
+    .nav { display: none; }
+    .section { page-break-inside: avoid; }
+    body { background: #fff; }
+    .page { padding: 32px; }
+    .note-line { border-bottom: 1px solid #ddd !important; background: transparent !important; }
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- COVER -->
+  <div class="cover">
+    <div class="cover-label">Yaşayan Belge — Her hafta güncelle</div>
+    <div class="cover-title">OBPIO</div>
+    <div class="cover-sub">Master Plan — Çeki Düzen Dosyası</div>
+    <div class="cover-note">Bu dosya tarayıcıda açık kalırken üzerine not alabilirsin. Yazdırmak için Ctrl+P / Cmd+P.</div>
+  </div>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <a href="#takvim">01 Takvim</a>
+    <a href="#rutin">02 Sabah Rutini</a>
+    <a href="#spor">03 Spor</a>
+    <a href="#obpio">04 OBPIO Yol Haritası</a>
+    <a href="#gelir">05 Gelir Akışları</a>
+    <a href="#notlar">06 Genel Notlar</a>
+  </nav>
+
+  <!-- 1. TAKVİM -->
+  <div class="section" id="takvim">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <span class="section-title">Haftalık Takvim</span>
+    </div>
+
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:var(--cyan)"></div>Sabah rutini</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--purple)"></div>Spor</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--amber)"></div>OBPIO çalışma</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--coral)"></div>Köpekler</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--gray)"></div>Dinlenme / serbest</div>
+    </div>
+
+    <div class="schedule-wrap">
+      <table class="schedule-table">
+        <thead>
+          <tr>
+            <th>Saat</th>
+            <th>Pazartesi</th>
+            <th>Salı</th>
+            <th>Çarşamba</th>
+            <th>Perşembe</th>
+            <th>Cuma</th>
+            <th>Cumartesi</th>
+            <th>Pazar</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>07:00</td>
+            <td class="c-routine">Bakım & kahve</td>
+            <td class="c-routine">Bakım & kahve</td>
+            <td class="c-routine">Bakım & kahve</td>
+            <td class="c-routine">Bakım & kahve</td>
+            <td class="c-routine">Bakım & kahve</td>
+            <td class="c-routine">Bakım & kahve</td>
+            <td class="c-routine">Bakım & kahve</td>
+          </tr>
+          <tr>
+            <td>07:30</td>
+            <td class="c-dogs">Sabah gezi 🐾</td>
+            <td class="c-dogs">Sabah gezi 🐾</td>
+            <td class="c-dogs">Sabah gezi 🐾</td>
+            <td class="c-dogs">Sabah gezi 🐾</td>
+            <td class="c-dogs">Sabah gezi 🐾</td>
+            <td class="c-dogs">Sabah gezi 🐾</td>
+            <td class="c-dogs">Sabah gezi 🐾</td>
+          </tr>
+          <tr>
+            <td>09:00</td>
+            <td class="c-obpio">OBPIO Blok 1</td>
+            <td class="c-obpio">OBPIO Blok 1</td>
+            <td class="c-obpio">OBPIO Blok 1</td>
+            <td class="c-obpio">OBPIO Blok 1</td>
+            <td class="c-obpio">OBPIO Blok 1</td>
+            <td class="c-obpio">Serbest proje</td>
+            <td class="c-rest">Dinlenme</td>
+          </tr>
+          <tr>
+            <td>11:00</td>
+            <td class="c-sport">Spor — Upper</td>
+            <td class="c-sport">Spor — Lower</td>
+            <td class="c-obpio">OBPIO Blok 2</td>
+            <td class="c-sport">Spor — Upper</td>
+            <td class="c-sport">Spor — Lower</td>
+            <td class="c-rest">Serbest</td>
+            <td class="c-rest">Serbest</td>
+          </tr>
+          <tr>
+            <td>12:30</td>
+            <td class="c-rest">Öğle / mola</td>
+            <td class="c-rest">Öğle / mola</td>
+            <td class="c-rest">Öğle / mola</td>
+            <td class="c-rest">Öğle / mola</td>
+            <td class="c-rest">Öğle / mola</td>
+            <td class="c-rest">Öğle / mola</td>
+            <td class="c-rest">Öğle / mola</td>
+          </tr>
+          <tr>
+            <td>14:00</td>
+            <td class="c-obpio">OBPIO Blok 2</td>
+            <td class="c-obpio">OBPIO Blok 2</td>
+            <td class="c-obpio">OBPIO Blok 3</td>
+            <td class="c-obpio">OBPIO Blok 2</td>
+            <td class="c-obpio">OBPIO Blok 2</td>
+            <td class="c-obpio">Müşteri takip</td>
+            <td class="c-rest">Dinlenme</td>
+          </tr>
+          <tr>
+            <td>17:00</td>
+            <td class="c-rest">Mola / kişisel</td>
+            <td class="c-rest">Mola / kişisel</td>
+            <td class="c-rest">Mola / kişisel</td>
+            <td class="c-rest">Mola / kişisel</td>
+            <td class="c-rest">Hf. sonu hazırlık</td>
+            <td class="c-rest">Kişisel</td>
+            <td class="c-rest">Kişisel</td>
+          </tr>
+          <tr>
+            <td>18:30</td>
+            <td class="c-dogs">Akşam gezi 🐾</td>
+            <td class="c-dogs">Akşam gezi 🐾</td>
+            <td class="c-dogs">Akşam gezi 🐾</td>
+            <td class="c-dogs">Akşam gezi 🐾</td>
+            <td class="c-dogs">Akşam gezi 🐾</td>
+            <td class="c-dogs">Akşam gezi 🐾</td>
+            <td class="c-dogs">Akşam gezi 🐾</td>
+          </tr>
+          <tr>
+            <td>20:00</td>
+            <td class="c-obpio">Review & plan</td>
+            <td class="c-obpio">Review & plan</td>
+            <td class="c-rest">Serbest akşam</td>
+            <td class="c-obpio">Review & plan</td>
+            <td class="c-rest">Serbest akşam</td>
+            <td class="c-rest">Serbest akşam</td>
+            <td class="c-obpio">Pzt planı hazırla</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="notes-area">
+      <div class="notes-label">Takvim notları / değişiklikler</div>
+      <div class="notes-lines">
+        <div class="note-line" contenteditable="true" placeholder="Buraya yaz..."></div>
+        <div class="note-line" contenteditable="true" placeholder=""></div>
+        <div class="note-line" contenteditable="true" placeholder=""></div>
+        <div class="note-line" contenteditable="true" placeholder=""></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. SABAH RUTİNİ -->
+  <div class="section" id="rutin">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <span class="section-title">Sabah Rutini</span>
+    </div>
+
+    <ul class="routine-list">
+      <li class="routine-item"><span class="routine-num">1</span><span class="routine-text">El & yüz yıkama — cilt bakımı & krem <em style="color:var(--muted)">(kozmetik listesi aşağıya eklenecek)</em></span></li>
+      <li class="routine-item"><span class="routine-num">2</span><span class="routine-text">Ağız ve diş temizliği</span></li>
+      <li class="routine-item"><span class="routine-num">3</span><span class="routine-text">Oscar & Biber'in dişlerinin fırçalanması</span></li>
+      <li class="routine-item"><span class="routine-num">4</span><span class="routine-text">Bir kahve</span></li>
+      <li class="routine-item"><span class="routine-num">5</span><span class="routine-text">Sabah gezisi — minimum 1 saat</span></li>
+    </ul>
+
+    <div class="notes-area">
+      <div class="notes-label">Kozmetik ürünleri & sıralama (listeleyince dolduracağız)</div>
+      <div class="notes-lines">
+        <div class="note-line" contenteditable="true" placeholder="Sabah: ürün 1..."></div>
+        <div class="note-line" contenteditable="true" placeholder="Sabah: ürün 2..."></div>
+        <div class="note-line" contenteditable="true" placeholder="Sabah: ürün 3..."></div>
+        <div class="note-line" contenteditable="true" placeholder="Akşam: ürün 1..."></div>
+        <div class="note-line" contenteditable="true" placeholder="Akşam: ürün 2..."></div>
+        <div class="note-line" contenteditable="true" placeholder="Akşam: ürün 3..."></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. SPOR -->
+  <div class="section" id="spor">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <span class="section-title">Spor Programı</span>
+    </div>
+
+    <p style="font-size:13px;color:var(--muted);margin-bottom:18px;">Upper / Lower Split — Pazartesi, Salı, Perşembe, Cuma — 45-60 dk</p>
+
+    <table class="sport-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Upper Body (Pzt + Per)</th>
+          <th>Lower Body (Sal + Cum)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>A1</td><td>Bench press / Dumbbell press</td><td>Squat (barbell veya goblet)</td></tr>
+        <tr><td>A2</td><td>Incline dumbbell fly</td><td>Romanian deadlift</td></tr>
+        <tr><td>B1</td><td>Pull-up / Lat pulldown</td><td>Leg press</td></tr>
+        <tr><td>B2</td><td>Seated cable row</td><td>Leg curl (machine)</td></tr>
+        <tr><td>C1</td><td>Shoulder press (dumbbell)</td><td>Calf raise</td></tr>
+        <tr><td>C2</td><td>Lateral raise</td><td>Core: plank / ab wheel</td></tr>
+      </tbody>
+    </table>
+
+    <div class="notes-area">
+      <div class="notes-label">Spor notları / eklenecek egzersizler / ağırlıklar</div>
+      <div class="notes-lines">
+        <div class="note-line" contenteditable="true" placeholder="Buraya yaz..."></div>
+        <div class="note-line" contenteditable="true" placeholder=""></div>
+        <div class="note-line" contenteditable="true" placeholder=""></div>
+        <div class="note-line" contenteditable="true" placeholder=""></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. OBPIO YOL HARİTASI -->
+  <div class="section" id="obpio">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <span class="section-title">OBPIO Yol Haritası</span>
+    </div>
+
+    <p style="font-size:13px;color:var(--muted);margin-bottom:20px;">Şirket tipi: SASU (micro-enterprise zaten mevcut, ikinci açılıyor). Her adım günlük takvime entegre.</p>
+
+    <!-- FAZ 1 -->
+    <span class="phase-label ph1">FAZ 1 — Hafta 1–2</span>
+    <div class="subsection-title">Şirketi Kur, Temel Altyapı</div>
+    <table class="task-table">
+      <thead><tr><th>Gün</th><th>Yapılacak İş</th><th>Not / Detay</th></tr></thead>
+      <tbody>
+        <tr><td>Pzt sabah</td><td>SASU başvuru süreci başlat<div class="task-note">LegalPlace.fr veya notaire ile — hızlı kuruluş</div></td><td>Micro-enterprise zaten var, SASU ikinci yapı</td></tr>
+        <tr><td>Sal–Çar</td><td>obpio.fr domain al + Framer landing page başlat<div class="task-note">1 sayfalık: hizmetler, iletişim, portföy</div></td><td>Framer ücretsiz plan başlangıç için yeterli</td></tr>
+        <tr><td>Çar</td><td>E-posta kurulumu: hello@obpio.fr<div class="task-note">Google Workspace (6€/ay) veya Zoho ücretsiz</div></td><td>Profesyonel görünüm için şart</td></tr>
+        <tr><td>Per</td><td>Kartvizit tasarımı + dijital versiyon (QR kod)<div class="task-note">Moo.com veya Vistaprint FR</div></td><td>2–3 gün teslimat süresi</td></tr>
+        <tr><td>Cum</td><td>LinkedIn şirket sayfası + Instagram @obpio açılışı<div class="task-note">İlk 3 portföy görseli paylaş</div></td><td>OBX Studio portföyünü de bağla</td></tr>
+      </tbody>
+    </table>
+
+    <!-- FAZ 2 -->
+    <span class="phase-label ph2">FAZ 2 — Hafta 3–4</span>
+    <div class="subsection-title">İlk Müşteri ve Gelir</div>
+    <table class="task-table">
+      <thead><tr><th>Gün</th><th>Yapılacak İş</th><th>Not / Detay</th></tr></thead>
+      <tbody>
+        <tr><td>Pzt</td><td>Soğuk erişim: 10 lokal işletmeye mesaj<div class="task-note">Google Maps → logo/site yok olanlar = hedef</div></td><td>Strasbourg merkezli başla</td></tr>
+        <tr><td>Sal</td><td>Malt.fr profil aç — UI/UX + branding kategorisi<div class="task-note">Fiyat: 400–600€/gün, portföy yükle</div></td><td>Fransa'nın en büyük freelancer platformu</td></tr>
+        <tr><td>Çar</td><td>Türk tedarikçi ağı: ürün kataloğu hazırla<div class="task-note">Tekstil, promosyon, baskı — fiyat karşılaştırma</div></td><td>Fiyat + teslimat süresi tablosu yap</td></tr>
+        <tr><td>Per</td><td>İlk teklif şablonu: tasarım + baskı paketi<div class="task-note">Logo + 200 kartvizit + 50 kupa = bundle</div></td><td>Margin hesabı: maliyet vs satış fiyatı</td></tr>
+        <tr><td>Cum</td><td>Mevcut network: 10 kişiye OBPIO tanıtım mesajı<div class="task-note">WhatsApp + LinkedIn — kısa, samimi</div></td><td>"Yeni şirketi kurdum, aklında biri varsa..."</td></tr>
+      </tbody>
+    </table>
+
+    <!-- FAZ 3 -->
+    <span class="phase-label ph3">FAZ 3 — Ay 2–3</span>
+    <div class="subsection-title">E-Ticaret + Baskı Kolunu Kur</div>
+    <table class="task-table">
+      <thead><tr><th>Gün</th><th>Yapılacak İş</th><th>Not / Detay</th></tr></thead>
+      <tbody>
+        <tr><td>Ay 2 Pzt</td><td>Amazon Seller hesabı veya Etsy mağazası aç<div class="task-note">İlk ürün: özel baskı çorap veya sweatshirt</div></td><td>Etsy başlangıç için daha hızlı</td></tr>
+        <tr><td>Ay 2 Sal</td><td>Print-on-demand platform seç (Printful / Printify)<div class="task-note">Türkiye üretim vs EU fulfillment — maliyet kıyasla</div></td><td>Printful EU depoları var, hızlı teslimat</td></tr>
+        <tr><td>Ay 2 Çar</td><td>Türk tedarikçi komisyon anlaşması taslağı hazırla<div class="task-note">%10–15 komisyon, sözleşme şablonu</div></td><td>Hangi sektörler: tekstil, gıda, inşaat?</td></tr>
+        <tr><td>Ay 2 Per</td><td>Shopify veya WooCommerce mağaza kur<div class="task-note">store.obpio.fr alt domain</div></td><td>Shopify 3 ay 1€/ay kampanyası var</td></tr>
+      </tbody>
+    </table>
+
+    <!-- FAZ 4 -->
+    <span class="phase-label ph4">FAZ 4 — Ay 4+</span>
+    <div class="subsection-title">Ölçeklendir + Otomatize Et</div>
+    <table class="task-table">
+      <thead><tr><th>Gün</th><th>Yapılacak İş</th><th>Not / Detay</th></tr></thead>
+      <tbody>
+        <tr><td>Ay 4</td><td>İlk dış işbirliği / freelancer ağı kur<div class="task-note">Kapasite dolunca alt yüklenici devreye al</div></td><td>Türkiye'deki tasarımcılar ucuza çalışır</td></tr>
+        <tr><td>Ay 4</td><td>Retainer / aylık bakım paketi sun<div class="task-note">Müşteri başına 200–500€/ay sabit gelir</div></td><td>Web bakım + sosyal medya içerik paketi</td></tr>
+        <tr><td>Yaz</td><td>Gelir kollarını analiz et, en iyi ikisini büyüt<div class="task-note">Hangisi en çok nakit → ona odaklan</div></td><td>Temmuz sonu hedef: 2.000€/ay net</td></tr>
+      </tbody>
+    </table>
+
+    <div class="notes-area">
+      <div class="notes-label">OBPIO notları / fikirler / yeni adımlar</div>
+      <div class="notes-lines">
+        <div class="note-line" contenteditable="true" placeholder="Fikir veya not ekle..."></div>
+        <div class="note-line" contenteditable="true" placeholder=""></div>
+        <div class="note-line" contenteditable="true" placeholder=""></div>
+        <div class="note-line" contenteditable="true" placeholder=""></div>
+        <div class="note-line" contenteditable="true" placeholder=""></div>
+        <div class="note-line" contenteditable="true" placeholder=""></div>
+        <div class="note-line" contenteditable="true" placeholder=""></div>
+        <div class="note-line" contenteditable="true" placeholder=""></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. GELİR AKIŞLARI -->
+  <div class="section" id="gelir">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <span class="section-title">Gelir Akışları</span>
+    </div>
+
+    <div class="stream-grid">
+      <div class="stream-card">
+        <span class="stream-badge" style="background:var(--lcyan);color:var(--cyan)">KOL 1 — Öncelik</span>
+        <div class="stream-title">Marketing & Tasarım</div>
+        <div class="stream-desc">UI/UX, web sitesi, app tasarımı, grafik, branding. Malt.fr üzerinden Fransız müşteri. Hızlı nakit girişi, sıfır maliyet.</div>
+      </div>
+      <div class="stream-card">
+        <span class="stream-badge" style="background:var(--lpurple);color:var(--purple)">KOL 2 — Ekstra Satış</span>
+        <div class="stream-title">Tasarım + Baskı Bundle</div>
+        <div class="stream-desc">Logo yaptım → kupa, kartvizit, sweatshirt baskısını da sen satarsın. Mevcut müşteriye ekstra gelir, margin yüksek.</div>
+      </div>
+      <div class="stream-card">
+        <span class="stream-badge" style="background:var(--lamber);color:var(--amber)">KOL 3 — Pasif</span>
+        <div class="stream-title">E-Ticaret</div>
+        <div class="stream-desc">Kendi tasarımını ürüne bas veya Türkiye'den ürün getir, Amazon / Etsy / Shopify'da sat. Kurulum gerektirir, sonra pasif.</div>
+      </div>
+      <div class="stream-card">
+        <span class="stream-badge" style="background:var(--lcoral);color:var(--coral)">KOL 4 — Network</span>
+        <div class="stream-title">Tedarikçi Köprüsü</div>
+        <div class="stream-desc">Türk üretici → Fransız alıcı arası komisyon aracılık. Network'ü paraya çevir. %10–15 komisyon, sıfır sermaye.</div>
+      </div>
+    </div>
+
+    <div class="priority-note">
+      <strong>Öncelik sırası:</strong> Kol 1 → nakit hemen girer. Kol 2 → mevcut müşteriye ekstra satış, düşük efor. Kol 4 → network var, sadece organize et. Kol 3 → kurulum gerektirir, pasif gelir potansiyeli.
+    </div>
+
+    <div class="notes-area">
+      <div class="notes-label">Gelir hedefleri / müşteri listesi / fiyatlar</div>
+      <div class="notes-lines">
+        <div class="note-line" contenteditable="true" placeholder="Aylık hedef: ..."></div>
+        <div class="note-line" contenteditable="true" placeholder="Müşteri adayı 1: ..."></div>
+        <div class="note-line" contenteditable="true" placeholder="Müşteri adayı 2: ..."></div>
+        <div class="note-line" contenteditable="true" placeholder=""></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. GENEL NOTLAR -->
+  <div class="section" id="notlar">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <span class="section-title">Genel Notlar</span>
+    </div>
+
+    <div class="notes-area">
+      <div class="notes-label">Bu haftanın özeti</div>
+      <div class="notes-lines">
+        <div class="note-line" contenteditable="true" placeholder="Bu hafta ne yaptım..."></div>
+        <div class="note-line" contenteditable="true" placeholder=""></div>
+        <div class="note-line" contenteditable="true" placeholder=""></div>
+        <div class="note-line" contenteditable="true" placeholder=""></div>
+      </div>
+    </div>
+
+    <div class="notes-area">
+      <div class="notes-label">Önümüzdeki hafta odak noktası</div>
+      <div class="notes-lines">
+        <div class="note-line" contenteditable="true" placeholder="En önemli 3 şey..."></div>
+        <div class="note-line" contenteditable="true" placeholder=""></div>
+        <div class="note-line" contenteditable="true" placeholder=""></div>
+      </div>
+    </div>
+
+    <div class="notes-area">
+      <div class="notes-label">Borç takibi / finansal notlar</div>
+      <div class="notes-lines">
+        <div class="note-line" contenteditable="true" placeholder="Borç 1: ..."></div>
+        <div class="note-line" contenteditable="true" placeholder="Borç 2: ..."></div>
+        <div class="note-line" contenteditable="true" placeholder="Bu ay giren para: ..."></div>
+        <div class="note-line" contenteditable="true" placeholder="Bu ay hedef: ..."></div>
+        <div class="note-line" contenteditable="true" placeholder=""></div>
+      </div>
+    </div>
+
+    <div class="notes-area">
+      <div class="notes-label">Serbest alan — her şey</div>
+      <div class="notes-lines">
+        <div class="note-line" contenteditable="true" placeholder=""></div>
+        <div class="note-line" contenteditable="true" placeholder=""></div>
+        <div class="note-line" contenteditable="true" placeholder=""></div>
+        <div class="note-line" contenteditable="true" placeholder=""></div>
+        <div class="note-line" contenteditable="true" placeholder=""></div>
+        <div class="note-line" contenteditable="true" placeholder=""></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// Save notes to localStorage
+const saveNotes = () => {
+  const notes = {};
+  document.querySelectorAll('[contenteditable]').forEach((el, i) => {
+    notes[i] = el.innerText;
+  });
+  localStorage.setItem('obpio_notes', JSON.stringify(notes));
+};
+
+const loadNotes = () => {
+  try {
+    const saved = JSON.parse(localStorage.getItem('obpio_notes') || '{}');
+    document.querySelectorAll('[contenteditable]').forEach((el, i) => {
+      if (saved[i]) el.innerText = saved[i];
+    });
+  } catch(e) {}
+};
+
+document.addEventListener('input', saveNotes);
+loadNotes();
+</script>
+
+</body>
+</html>
